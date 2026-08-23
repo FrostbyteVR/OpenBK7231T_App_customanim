@@ -838,21 +838,19 @@ HassDeviceInfo* hass_init_light_device_info(ENTITY_TYPE type) {
 		sprintf(g_hassBuffer, "cmnd/%s/anim", CFG_GetMQTTClientId());
 		cJSON_AddStringToObject(info->root, "fx_cmd_t", g_hassBuffer);
 
-		char entry[64];
+		// The effect name is sent as-is; the Anim command resolves names as
+		// well as indexes. That keeps the list working when user animations
+		// are added or removed, and avoids building a name-to-index template
+		// whose length grows with the number of animations.
 		cJSON* fxmodes = cJSON_CreateArray();
 		cJSON_AddItemToArray(fxmodes, cJSON_CreateString("None"));
-		strcpy(g_hassBuffer, "{{ {");
-		strcat(g_hassBuffer, "'None':-1");
-		for(int i = 0; i < g_numAnims; i++)
+		for(int i = 0; i < PixelAnim_GetCount(); i++)
 		{
-			const char* mode = g_anims[i].name;
-			cJSON_AddItemToArray(fxmodes, cJSON_CreateString(mode));
-			snprintf(entry, sizeof(entry), ",'%s':%d", g_anims[i].name, i);
-			strcat(g_hassBuffer, entry);
+			if(PixelAnim_IsHidden(i))
+				continue;
+			cJSON_AddItemToArray(fxmodes, cJSON_CreateString(PixelAnim_GetName(i)));
 		}
-		strcat(g_hassBuffer, "}[value] }}");
 		cJSON_AddItemToObject(info->root, "fx_list", fxmodes);
-		cJSON_AddItemToObject(info->root, "fx_cmd_tpl", cJSON_CreateString(g_hassBuffer));
 	}
 #endif
 

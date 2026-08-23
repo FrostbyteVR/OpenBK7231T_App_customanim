@@ -117,6 +117,7 @@ set(OBKM_SRC
 	${OBK_SRCS}driver/drv_openWeatherMap.c
 	${OBK_SRCS}driver/drv_pir.c
 	${OBK_SRCS}driver/drv_pixelAnim.c
+	${OBK_SRCS}driver/drv_pixelAnimUser.c
 	${OBK_SRCS}driver/drv_pt6523.c
 	${OBK_SRCS}driver/drv_pwm_groups.c
 	${OBK_SRCS}driver/drv_pwmToggler.c

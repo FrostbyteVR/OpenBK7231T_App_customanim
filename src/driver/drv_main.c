@@ -219,7 +219,7 @@ static driver_t g_drivers[] = {
 	NULL,                                    // onEverySecond
 	NULL,                                    // appendInformationToHTTPIndexPage
 	PixelAnim_SetAnimQuickTick,              // runQuickTick
-	NULL,                                    // stopFunction
+	PixelAnim_Shutdown,                      // stopFunction
 	NULL,                                    // onChannelChanged
 	NULL,                                    // onHassDiscovery
 	false,                                   // loaded

@@ -42,6 +42,19 @@ void Strip_GetPixel(uint32_t pixel, byte *dst) {
 	}
 }
 
+// Counterpart of Strip_GetPixel - writes back bytes in the strip's own channel
+// order, so a pixel read with Strip_GetPixel can be stored somewhere else.
+void Strip_SetPixelRaw(uint32_t pixel, const byte *src) {
+	int i;
+
+	if (pixel >= pixel_count) {
+		return; // out of range - would crash
+	}
+	for (i = 0; i < pixel_size; i++) {
+		led_backend.setByte(pixel * pixel_size + i, src[i]);
+	}
+}
+
 bool Strip_VerifyPixel(uint32_t pixel, byte r, byte g, byte b) {
 	byte real[5];
 	Strip_GetPixel(pixel, real);

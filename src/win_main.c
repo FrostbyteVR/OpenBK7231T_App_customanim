@@ -298,6 +298,8 @@ void Win_DoUnitTests()
 	Test_Demo_SignAndValue();
 	Test_LEDDriver();
 	Test_LFS();
+	Test_PixelAnim_UserAnims();
+	Test_PixelAnim_UserAnims_Discovery();
 	Test_Scripting();
 	Test_Tokenizer();
 	Test_Pins();

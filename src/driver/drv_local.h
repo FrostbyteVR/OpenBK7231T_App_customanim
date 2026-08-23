@@ -80,6 +80,10 @@ void SM16703P_Shutdown();
 // channel order does not include them.
 // default is RGB, so C and W are ignored by default - needs to be enabled with something like 'SM16703P_Init 20 RGBCW'
 void Strip_setPixel(int pixel, int r, int g, int b, int c, int w);
+// read/write a pixel in the strip's own channel order - dst/src must have room
+// for as many bytes as the strip has channels per pixel (at most 5)
+void Strip_GetPixel(uint32_t pixel, byte *dst);
+void Strip_SetPixelRaw(uint32_t pixel, const byte *src);
 void Strip_setPixelWithBrig(int pixel, int r, int g, int b, int c, int w);
 void Strip_setAllPixels(int r, int g, int b, int c, int w);
 void Strip_scaleAllPixels(int scale);
@@ -236,6 +240,7 @@ void Freeze_RunFrame();
 void DRV_InitFlashMemoryTestFunctions();
 
 void PixelAnim_Init();
+void PixelAnim_Shutdown();
 void PixelAnim_SetAnimQuickTick();
 void PixelAnim_SetAnim(int j);
 void PixelAnim_CreatePanel(http_request_t* request);
@@ -245,9 +250,35 @@ typedef struct ledAnim_s
 	const char* name;
 	void(*runFunc)();
 } ledAnim_t;
-extern ledAnim_t g_anims[];
-extern int g_numAnims;
 extern int activeAnim;
+
+// The animation list is built at runtime: the built-in animations first, then
+// whatever user animation files were found in the LFS "anims" directory.
+// Indexes are stable - hiding an animation does not renumber the others.
+int PixelAnim_GetCount(void);
+const char *PixelAnim_GetName(int i);
+bool PixelAnim_IsHidden(int i);
+int PixelAnim_FindByName(const char *name);
+void PixelAnim_RebuildList(void);
+// exposed so that user animations can use them as one step of a program
+void PixelAnim_RenderRainbow(int offset, int spread);
+void PixelAnim_RenderFire(int flameHeight, int sparks);
+
+// user animations, loaded from files - see drv_pixelAnimUser.c
+// The scan skips PIXELANIM_HIDDEN_FILE, which drv_pixelAnim.c owns.
+#define PIXELANIM_USER_DIR "anims"
+#define PIXELANIM_HIDDEN_FILE_NAME "hidden.txt"
+#define PIXELANIM_HIDDEN_FILE PIXELANIM_USER_DIR "/" PIXELANIM_HIDDEN_FILE_NAME
+void PixelAnimUser_Rescan(void);
+bool PixelAnimUser_EnsureDir(void);
+int PixelAnimUser_GetCount(void);
+const char *PixelAnimUser_GetName(int idx);
+const char *PixelAnimUser_GetFileName(int idx);
+bool PixelAnimUser_Select(int idx);
+void PixelAnimUser_Unselect(void);
+void PixelAnimUser_RunFrame(void);
+int PixelAnimUser_GetLoadedSpeed(void);
+void PixelAnimUser_Shutdown(void);
 
 void Drawers_Init();
 void Drawers_QuickTick();
