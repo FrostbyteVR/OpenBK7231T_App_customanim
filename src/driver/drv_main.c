@@ -212,7 +212,7 @@ static driver_t g_drivers[] = {
 #if ENABLE_DRIVER_PIXELANIM
 	//drvdetail:{"name":"PixelAnim",
 	//drvdetail:"title":"TODO",
-	//drvdetail:"descr":"PixelAnim provides a simple set of WS2812B animations",
+	//drvdetail:"descr":"PixelAnim provides a simple set of WS2812B animations. You can also add your own, without rebuilding the firmware, by putting animation files in the LittleFS directory 'anims' - see [the user animations guide](https://github.com/openshwprojects/OpenBK7231T_App/blob/main/docs/pixelAnimations.md).",
 	//drvdetail:"requires":""}
 	{ "PixelAnim",                           // Driver Name
 	PixelAnim_Init,                          // Init

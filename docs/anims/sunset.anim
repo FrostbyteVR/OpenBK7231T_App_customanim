@@ -1,0 +1,9 @@
+# A horizon that climbs the strip, warm below it and cool above it.
+name=Sunset
+speed=3
+# $t counts frames and $n is the number of pixels, so $t%$n walks up the strip
+# and wraps around. Expressions must not contain spaces.
+# gradient <from> <to> <r> <g> <b> <r> <g> <b> - first triplet is the colour at
+# <from>, second is the colour at <to>, everything between is interpolated.
+gradient 0 $t%$n 255 60 0 255 160 40
+gradient $t%$n $n-1 120 40 90 10 0 60

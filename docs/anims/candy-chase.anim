@@ -1,0 +1,9 @@
+# Marching white dots over a dim red background.
+name=Candy Chase
+speed=3
+# Names may contain spaces - "Anim Candy Chase" selects this one, and Home
+# Assistant sends the name as-is.
+fill 30 0 0
+# chase <spacing> <offset> <r> <g> <b> - lights every <spacing>-th pixel.
+# Using $t as the offset is what makes the pattern march.
+chase 4 $t 255 255 255

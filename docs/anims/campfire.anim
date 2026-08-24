@@ -1,0 +1,10 @@
+# The built-in fire effect with embers thrown on top of it.
+name=Campfire
+speed=2
+# heat <flameHeight> <sparks> - larger flameHeight gives shorter flames (50 is
+# the built-in default), sparks is 0-255 and controls how lively the fire is.
+heat 55 120
+# sparkle <chance> <r> <g> <b> - chance is out of 256, so 4 lights roughly one
+# pixel in 64 each frame. heat repaints the strip every frame, so the embers
+# last a single frame rather than piling up.
+sparkle 4 255 180 60

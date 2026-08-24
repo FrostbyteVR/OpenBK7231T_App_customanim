@@ -1,5 +1,8 @@
 // User-supplied WS2812B etc animations, loaded from LittleFS.
 //
+// The full guide, with worked examples, is in docs/pixelAnimations.md; example
+// files ready to upload are in docs/anims. What follows is a summary.
+//
 // Animations live in the LFS directory "anims". Every regular file there
 // becomes an entry in the PixelAnim list (and therefore in the web panel and
 // in the Home Assistant effect list). The only reserved name is "hidden.txt",

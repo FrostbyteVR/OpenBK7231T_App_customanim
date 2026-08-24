@@ -1,0 +1,8 @@
+# Frame mode: two literal frames, played one after the other and looped.
+name=Police
+speed=8
+# Each frame is four pixels wide and is tiled across the whole strip, so this
+# works the same on 4 LEDs and on 300. speed=8 above slows it from the default
+# 40 frames per second down to 5, which is about right for a flasher.
+frame FF0000 FF0000 0000FF 0000FF
+frame 0000FF 0000FF FF0000 FF0000

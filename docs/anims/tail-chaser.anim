@@ -1,0 +1,12 @@
+# Op mode: a bright head running along the strip, leaving a fading tail.
+name=Tail Chaser
+speed=2
+# Deliberately not called "Comet" - there is a built-in animation by that name,
+# and the first match wins when you select an animation by name.
+# Dim whatever is already lit. What was the head last frame becomes the tail.
+fade 40
+# Move the whole strip one pixel along, carrying the tail with it.
+shift 1
+# Paint a fresh head at pixel 0, in whatever colour the light is set to, so the
+# chaser follows the colour picker in the web panel and in Home Assistant.
+pixel 0 $r $g $b

@@ -1,0 +1,12 @@
+# The whole strip breathing in and out, in the colour the light is set to.
+name=Pulse
+speed=1
+# $v0 is a sawtooth that counts 0..63 and wraps.
+set 0 $t%64
+# Comparison operators evaluate to 1 or 0, which is how you get a branch without
+# an if: $v1 rises with $v0 for the first half and falls back for the second,
+# giving a triangle that runs 0 -> 32 -> 0.
+set 1 ($v0<32)*$v0+($v0>=32)*(64-$v0)
+# Scale the light's own colour by that triangle. $r/$g/$b follow the colour
+# picker, so the pulse changes colour with the light.
+fill ($r*$v1)/32 ($g*$v1)/32 ($b*$v1)/32
