@@ -3,9 +3,9 @@
 #
 # Does the same three steps as the CI job in .github/workflows/workflow.yaml -
 # fetch the berry submodule, run coc to generate its tables, then run custom.mk -
-# and works around two things that break the build on distros newer than the
-# ubuntu-22.04 that CI uses. Both workarounds are only applied when a probe shows
-# they are actually needed, so on an older distro this is just the CI build.
+# and works around the things that break the build on distros newer than the
+# ubuntu-22.04 that CI uses. Every workaround is only applied when a probe shows
+# it is actually needed, so on an older distro this is just the CI build.
 #
 #   ./scripts/build_sim.sh              build
 #   ./scripts/build_sim.sh --test       build, then run the unit tests
@@ -99,6 +99,40 @@ then
 	# include paths and the -DWINDOWS -DLINUX defines.
 	CC="$CC -include $REPO_DIR/$COMPAT_DIR/glibc_shim.h"
 	NOTES+=("renamed strcasestr around the glibc >= 2.39 conflict")
+fi
+
+# GCC 14 promoted a batch of long-standing C warnings to errors by default. The
+# tree trips four of them - mostly calls to RTOS and socket functions that only
+# have a declaration on a real target - and they are all still just warnings on
+# the ubuntu-22.04 runner CI builds on, so downgrade them again rather than
+# patching ~150 call sites. One construct per class, in the order below:
+PERMERRORS='
+int fromNothing(void) { return notDeclaredAnywhere(); }
+void *fromInt(void) { return 1; }
+char *fromOtherPointer(int *p) { return p; }
+void fromValue(void) { return 1; }
+'
+# -c because the snippet is deliberately unlinkable.
+if ! probe -c <<<"$PERMERRORS"; then
+	DOWNGRADE=""
+	for candidate in \
+		"-fpermissive" \
+		"-Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"
+	do
+		# unquoted on purpose: the second candidate is a list of flags
+		if probe -c $candidate <<<"$PERMERRORS"; then
+			DOWNGRADE="$candidate"
+			break
+		fi
+	done
+	if [ -z "$DOWNGRADE" ]; then
+		echo "build_sim.sh: this compiler rejects C that the CI one accepts, and neither" >&2
+		echo "  -fpermissive nor -Wno-error=... talks it out of it. Try an older compiler," >&2
+		echo "  e.g. CC=gcc-13 $0" >&2
+		exit 1
+	fi
+	CC="$CC $DOWNGRADE"
+	NOTES+=("downgraded the GCC >= 14 errors back to warnings ($DOWNGRADE)")
 fi
 
 if [ ${#NOTES[@]} -eq 0 ]; then

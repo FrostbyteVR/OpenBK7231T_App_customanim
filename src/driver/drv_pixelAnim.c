@@ -441,6 +441,12 @@ void PixelAnim_SetAnim(int j)
 			// afterwards from the web panel or from AnimSpeed
 			g_speed = PixelAnimUser_GetLoadedSpeed();
 		}
+		// BUG: no else branch resets g_speed here, so a user animation's speed=
+		// leaks into whatever is selected next. Built-ins never set a speed of
+		// their own, so one that ran fine before a custom animation was ever
+		// selected now inherits its leftover g_speed. Needs a documented
+		// "no override" default to reset to (0 already means "unset" for
+		// PixelAnimUser_GetLoadedSpeed(), but is also a valid default here).
 	}
 	else {
 		PixelAnimUser_Unselect();
